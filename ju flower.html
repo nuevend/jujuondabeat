@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Bouquet For You ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050811;
+    color: #e9efff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'DM Mono', monospace;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 12px;
+    text-align: center;
+    position: relative;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 15% 20%, #fff, transparent),
+      radial-gradient(1px 1px at 80% 15%, #b8dfff, transparent),
+      radial-gradient(1px 1px at 40% 65%, #fff, transparent),
+      radial-gradient(1px 1px at 90% 75%, #fff, transparent),
+      radial-gradient(1px 1px at 25% 85%, #b8dfff, transparent);
+    background-size: 180px 180px;
+    opacity: .65;
+}
+
+.header {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #8eaedb;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 6vw, 40px);
+    font-weight: 500;
+    color: #eaf2ff;
+}
+
+h1 span {
+    color: #f3d99c;
+    font-style: italic;
+}
+
+.subtitle {
+    margin-top: 12px;
+    font-size: 11px;
+    color: #8396b9;
+    letter-spacing: 1px;
+}
+
+canvas {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.bottom {
+    z-index: 2;
+    margin-top: -5px;
+}
+
+.bottom p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #d5e5ff;
+}
+
+button {
+    margin-top: 23px;
+    background: transparent;
+    border: 1px solid #789bc9;
+    color: #dceaff;
+    border-radius: 30px;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #263c60;
+    box-shadow: 0 0 20px #527bb4;
+}
+
+#message {
+    max-width: 340px;
+    margin: 20px auto 0;
+    font-size: 11px;
+    line-height: 2;
+    color: #e8d9b8;
+    animation: fade 1s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    margin-top: 40px;
+    font-size: 9px;
+    color: #60738f;
+    letter-spacing: 2px;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="container">
+
+    <div class="header">
+        <p>A LITTLE GARDEN FOR YOU</p>
+
+        <h1>
+            HEHEHEHE<br>
+            <span>hope u liek it bebu !!</span>
+        </h1>
+
+    </div>
+
+    <canvas id="garden" width="650" height="540"></canvas>
+
+    <div class="bottom">
+
+        <p>every flower blooms for YOUUUUUU</p>
+
+        <button id="surprise">
+            a little message for you :p
+        </button>
+
+        <div id="message" class="hidden">
+            hai bebe !! :DD siguro this is super random for you pero HEHEHEHE just because flowers ulit !!
+            idk what message to include here pero siguro i just want you to know na sainty is here lang and i truly want to stay sa tabi mo po. 
+            whatever you're feeling, whatever you're going through, and kahit sa mga araw na hindi super okay ang lahat, 
+            i hope you never feel like you have to go through everything on your own po. you don't always have to be okay around me, 
+            and you don't have to hide the parts of yourself that are struggling kasi me will fully embrace you po no matter what. 
+            i want to be here for all of it for you !! not just during your happiest days, but also during the times when things get a little heavier and all you need is patience, understanding, and reassurance.
+            <br><br>
+
+            i want you to feel loved for who you are positively, pero handa akong mahalin lahat ng insecurities mo, lalo na ang mga bagay na hindi pa ikaw handang ipakita sa akin. 
+            gusto ko maramdaman at matanggap mo 'yung kind of love na dama mo na you are appreciated, understood, and accepted, even without having to prove yourself all the time. 
+            and po, please know that i'm not only here when things are beautiful and easy. BUTTTTTT i'm here because i love you, and i genuinely want to keep choosing you, through every season and every version of us. 
+            I LOOOOOVEEEEEE LOOOOOVEEEEE YOUUUUU SUPER DUPER MEGA ULTRA BEBI :DD i love you 3000 (and higit pa ro'n).
+
+            <br><br>
+
+            no matter the distance, i hope you always
+            remember that someone is thinking of you (ME ME MEEEEE).
+        </div>
+
+    </div>
+
+    <footer>MADE WITH LOVE, JUST FOR JU</footer>
+
+</main>
+
+<script>
+
+const canvas = document.getElementById("garden");
+const ctx = canvas.getContext("2d");
+
+const colors = {
+    blue: ["#8bcaff", "#64a9ed", "#b4dcff"],
+    deep: ["#426fae", "#638fc9", "#315b91"],
+    white: ["#ffffff", "#e8efff", "#cbd9ec"],
+    yellow: ["#ffe9a3", "#f7ce68", "#e9b94e"],
+    green: ["#527f69", "#769d78", "#355f4e"]
+};
+
+const flowers = [
+    {x:325, y:145, r:35, type:0, color:"blue"},
+    {x:240, y:195, r:28, type:1, color:"white"},
+    {x:405, y:190, r:31, type:2, color:"deep"},
+    {x:175, y:255, r:27, type:0, color:"yellow"},
+    {x:475, y:260, r:29, type:1, color:"white"},
+    {x:280, y:275, r:30, type:2, color:"deep"},
+    {x:370, y:275, r:28, type:0, color:"blue"},
+    {x:220, y:335, r:24, type:1, color:"blue"},
+    {x:425, y:335, r:26, type:2, color:"yellow"},
+    {x:325, y:350, r:29, type:0, color:"white"},
+    {x:140, y:305, r:20, type:2, color:"deep"},
+    {x:510, y:320, r:22, type:0, color:"blue"}
+];
+
+const STEM_DURATION = 3500;
+const BLOOM_START_DELAY = 400;
+const BLOOM_DURATION = 1500;
+const FLOWER_STAGGER = 250;
+
+let startTime = null;
+let animationFrame = null;
+
+function clamp(value) {
+    return Math.max(0, Math.min(1, value));
+}
+
+function easeInOut(t) {
+    return t < 0.5
+        ? 4 * t * t * t
+        : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function easeOut(t) {
+    return 1 - Math.pow(1 - t, 3);
+}
+
+function drawStem(f, growth) {
+
+    const {x, y} = f;
+
+    const stemHeight = (480 - y) * growth;
+
+    ctx.save();
+    ctx.translate(x, 480);
+
+    ctx.strokeStyle = colors.green[1];
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+
+    ctx.quadraticCurveTo(
+        (x - 325) * .15,
+        -stemHeight * .5,
+        0,
+        -stemHeight
+    );
+
+    ctx.stroke();
+
+    const leafPositions = [
+        {position: .35, x: -18, side: -1},
+        {position: .65, x: 7, side: 1}
+    ];
+
+    leafPositions.forEach(leaf => {
+
+        const leafGrowth = clamp(
+            (growth - leaf.position) / .2
+        );
+
+        if (leafGrowth > 0) {
+
+            const leafY = -stemHeight * leaf.position;
+
+            ctx.save();
+
+            ctx.globalAlpha = leafGrowth;
+            ctx.translate(leaf.x, leafY);
+            ctx.scale(leaf.side, 1);
+
+            ctx.font = "20px serif";
+            ctx.fillStyle = colors.green[1];
+
+            ctx.fillText("❧", 0, 0);
+
+            ctx.restore();
+        }
+    });
+
+    ctx.restore();
+}
+
+function drawFlower(f, bloom) {
+
+    if (bloom <= 0) return;
+
+    const {x, y, r, type, color} = f;
+
+    const palette = colors[color];
+
+    const opening = easeOut(bloom);
+
+    const petalCount =
+        type === 0 ? 8 :
+        type === 1 ? 6 : 10;
+
+    const petalDistance = r * .58 * opening;
+
+    const blurAmount = (1 - opening) * 7;
+
+    const fontSize = (type === 2 ? 21 : 25) *
+                     (0.3 + opening * 0.7);
+
+    ctx.save();
+
+    ctx.translate(x, y);
+
+    ctx.globalAlpha = clamp(bloom * 1.5);
+    ctx.filter = `blur(${blurAmount}px)`;
+
+    ctx.shadowBlur = 15 * opening;
+    ctx.shadowColor = palette[0];
+
+    for (let i = 0; i < petalCount; i++) {
+
+        const angle = (Math.PI * 2 / petalCount) * i;
+
+        const px = Math.cos(angle) * petalDistance;
+        const py = Math.sin(angle) * petalDistance;
+
+        const glyph =
+            type === 0 ? "✿" :
+            type === 1 ? "❀" : "✾";
+
+        ctx.font = `${fontSize}px serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.fillStyle = palette[i % palette.length];
+
+        ctx.fillText(glyph, px, py);
+    }
+
+    ctx.restore();
+
+    const centerGrowth = clamp((bloom - .45) / .55);
+
+    if (centerGrowth > 0) {
+
+        ctx.save();
+
+        ctx.translate(x, y);
+
+        ctx.globalAlpha = centerGrowth;
+        ctx.filter = `blur(${(1 - centerGrowth) * 5}px)`;
+
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#ffe5a1";
+
+        ctx.fillStyle = "#ffdf91";
+
+        ctx.font = `${17 * centerGrowth}px serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.fillText("✦", 0, 0);
+
+        ctx.restore();
+    }
+}
+
+function drawSparkles(time) {
+
+    for (let i = 0; i < 20; i++) {
+
+        const x = (i * 97 + 30) % 650;
+        const y = (i * 67 + 40) % 450;
+
+        const opacity = .35 +
+            Math.sin(time / 500 + i) * .25;
+
+        ctx.globalAlpha = opacity;
+
+        ctx.fillStyle =
+            i % 2 ? "#8bcaff" : "#ffe9a3";
+
+        ctx.font = "11px serif";
+
+        ctx.fillText("✧", x, y);
+    }
+
+    ctx.globalAlpha = 1;
+}
+
+function drawGarden(timestamp) {
+
+    if (!startTime) {
+        startTime = timestamp;
+    }
+
+    const elapsed = timestamp - startTime;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = "#355b4a";
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+    ctx.moveTo(75, 482);
+
+    ctx.quadraticCurveTo(
+        325, 505,
+        575, 482
+    );
+
+    ctx.stroke();
+
+    const stemProgress = easeInOut(
+        clamp(elapsed / STEM_DURATION)
+    );
+
+    flowers.forEach(f => {
+        drawStem(f, stemProgress);
+    });
+
+    if (elapsed >= STEM_DURATION) {
+
+        flowers.forEach((flower, i) => {
+
+            const bloomStart =
+                STEM_DURATION +
+                BLOOM_START_DELAY +
+                i * FLOWER_STAGGER;
+
+            const bloomProgress = clamp(
+                (elapsed - bloomStart) / BLOOM_DURATION
+            );
+
+            drawFlower(flower, bloomProgress);
+        });
+    }
+
+    drawSparkles(timestamp);
+
+    animationFrame = requestAnimationFrame(drawGarden);
+}
+
+function startGarden() {
+
+    cancelAnimationFrame(animationFrame);
+
+    startTime = null;
+
+    animationFrame = requestAnimationFrame(drawGarden);
+}
+
+startGarden();
+
+canvas.addEventListener("click", startGarden);
+
+document.getElementById("surprise")
+.addEventListener("click", () => {
+
+    const message = document.getElementById("message");
+    const button = document.getElementById("surprise");
+
+    message.classList.toggle("hidden");
+
+    button.textContent = message.classList.contains("hidden")
+        ? "a little message for you"
+        : "close message :DD";
+});
+
+</script>
+
+</body>
+</html>
